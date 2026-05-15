@@ -1,0 +1,310 @@
+/* ============================================================
+   Little Lemon – BookingForm Styles
+   Brand palette: Charcoal #333333 | Yellow #F4CE14 | Green #495E57
+   ============================================================ */
+
+/* ── Google Fonts import ────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap');
+
+/* ── CSS Custom Properties ──────────────────────────────────── */
+:root {
+  --color-primary:    #F4CE14;   /* Lemon Yellow */
+  --color-secondary:  #495E57;   /* Deep Sage Green */
+  --color-dark:       #333333;   /* Charcoal */
+  --color-light:      #EDEFEE;   /* Off-white */
+  --color-white:      #FFFFFF;
+  --color-error:      #C0392B;
+  --color-error-bg:   #FDECEA;
+  --color-success:    #1B6B45;
+  --color-border:     #C8C8C8;
+  --color-border-focus: #495E57;
+
+  --font-display: 'Markazi Text', serif;
+  --font-body:    'Karla', sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+
+  --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.10);
+  --shadow-focus: 0 0 0 3px rgba(73, 94, 87, 0.35);
+
+  --transition: 0.2s ease;
+}
+
+/* ── Screen-reader-only utility ─────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Page / Wrapper ─────────────────────────────────────────── */
+body {
+  margin: 0;
+  background-color: var(--color-light);
+  font-family: var(--font-body);
+  color: var(--color-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+.lemon-booking-wrapper {
+  max-width: 580px;
+  margin: 3rem auto;
+  padding: 0 1rem 3rem;
+}
+
+/* ── Booking Header ─────────────────────────────────────────── */
+.booking-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.booking-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  background: var(--color-primary);
+  padding: 4px 14px;
+  border-radius: 100px;
+  margin-bottom: 0.75rem;
+}
+
+.booking-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin: 0.25rem 0;
+  line-height: 1.1;
+}
+
+.booking-subtitle {
+  font-size: 1rem;
+  color: #666;
+  margin: 0.5rem 0 0;
+}
+
+/* ── Form Card ──────────────────────────────────────────────── */
+.lemon-booking-form {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-card);
+  border-top: 5px solid var(--color-primary);
+}
+
+/* ── Fieldset reset ─────────────────────────────────────────── */
+.form-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Form Group ─────────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-dark);
+}
+
+/* ── Inputs & Selects ───────────────────────────────────────── */
+.form-group input,
+.form-group select {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-dark);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Custom arrow for selects */
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23495E57' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 2.5rem;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: var(--color-secondary);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* ── Error State ────────────────────────────────────────────── */
+.form-group.has-error input,
+.form-group.has-error select {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.form-group.has-error input:focus,
+.form-group.has-error select:focus {
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.25);
+}
+
+.error-msg {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-error);
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  animation: slideDown 0.18s ease;
+}
+
+.error-msg::before {
+  content: "⚠";
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Field Hint ─────────────────────────────────────────────── */
+.field-hint {
+  font-size: 0.82rem;
+  color: #888;
+}
+
+/* ── Required marker ────────────────────────────────────────── */
+.required {
+  color: var(--color-error);
+  margin-left: 2px;
+}
+
+.required-note {
+  font-size: 0.82rem;
+  color: #888;
+  margin: 1.25rem 0 0;
+}
+
+/* ── Submit Button ──────────────────────────────────────────── */
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.5rem;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 1.75rem;
+}
+
+.btn-primary:hover {
+  background: #e0b900;
+  box-shadow: 0 4px 18px rgba(244, 206, 20, 0.45);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* ── Success Screen ─────────────────────────────────────────── */
+.lemon-booking-success {
+  max-width: 500px;
+  margin: 4rem auto;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border-top: 5px solid var(--color-primary);
+}
+
+.success-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.lemon-booking-success h2 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--color-secondary);
+  margin: 0 0 0.75rem;
+}
+
+.lemon-booking-success p {
+  font-size: 1.05rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 620px) {
+  .lemon-booking-form {
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--radius-md);
+  }
+
+  .lemon-booking-wrapper {
+    margin-top: 1.5rem;
+  }
+}
+
+/* ── High-contrast / forced-colors support ──────────────────── */
+@media (forced-colors: active) {
+  .form-group input,
+  .form-group select {
+    border: 2px solid ButtonText;
+  }
+  .btn-primary {
+    border: 2px solid ButtonText;
+  }
+}
